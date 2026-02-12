@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(45deg, #ff4e8b, #ff9a9e);
+  overflow: hidden;
+  color: white;
+}
+
+h1 {
+  margin-top: 80px;
+  font-size: 35px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+p {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  margin: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: white;
+  color: #ff4e8b;
+}
+
+#noBtn {
+  background-color: #ff1744;
+  color: white;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine’s Day 💖</h1>
+<p>jatin❤️pooja </p>
+
+<button id="yesBtn" onclick="yesClick()">Yes 💘</button>
+<button id="noBtn" onmouseover="moveNo()">No 😜</button>
+
+<script>
+function yesClick() {
+  document.body.innerHTML = "<h1>meri cuti paiii ❤️<br>I Love You So Much 💍💖</h1>";
+}
+
+function moveNo() {
+  var x = Math.random() * window.innerWidth;
+  var y = Math.random() * window.innerHeight;
+  document.getElementById("noBtn").style.left = x + "px";
+  document.getElementById("noBtn").style.top = y + "px";
+}
+
+// Floating hearts
+setInterval(function() {
+  var heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
